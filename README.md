@@ -124,6 +124,19 @@ A question counts as **unanswered** when the owner is @mentioned in a comment an
 
 The riskiest items pick first, so one person doesn't receive everything.
 
+## Install on your site
+
+**[Install Baton on your Atlassian site →](https://developer.atlassian.com/console/install/2636bcbd-7248-482f-a888-327b0fa60019?signature=AYABeF70MDpOIZxboR5LTePhYgMAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBKg473A53u2MfLRVdwxaLXgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDHWQa1cozkD98opOvQIBEIA7J0TLOlyXy%2BnSdjQCLFVxTT1IgORpgJur9ugCmvzNi1Q%2Fh3p0hTet09vHqeSITu3n%2FX1im8Vr4DP3ExYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGbLd4FGoRSRyAkyAofKYVpAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMF%2FDnvMt1QST%2BHXVAAgEQgDsrd7rZrJs%2FfEgxM6P6EFoYVW1TypdKuPCjBrWxHHeSrcpj82gJ8xRsKP1q41OofWsu0huKtXZAwk3G9AAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAVrbK08EEWBHoAtNYfqQv1YAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwTbSGYu0xZrHuih30CARCAO2MUdPDHh%2FCyhf7HFsHQ2Dm5rH6YkBSYn1JXteS8TYw6NdjaqyZSUVzm%2BfnRrADwvHaRbAD%2FteMuYI64AgAAAAAMAAAQAAAAAAAAAAAAAAAAAFJ5RQ4FrJgUFXAN01XjVaz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJtf%2FfrARo2ewuXh24YnDsvYlWSBX5zauZAjG6eDjWF%2B%2BFEcL2R%2BIBYdf2IgHr%2BOtIYmh%2B61322y%2BrjRoUiDUCY9bo%3D&product=jira&product=confluence)**
+
+1. Open the link above, pick your Jira Cloud site and approve the permissions. Add Confluence on the same site too if you want handover pages.
+2. In Jira, open **Apps → Baton**.
+3. On **Hand over**, keep yourself as the person going away, pick **Festive break** and click **Build the handover pack**.
+4. Change a successor or add a note, pick a Confluence space, then click **Pass the baton**.
+5. Open one of the issues: the **Baton trail** panel shows the handover and its note.
+6. In Rovo chat, pick the **Baton** agent and try "I'm off Dec 20 to Jan 5, prep my handover" or "Who knows about payouts?"
+
+Works best when you own 4 to 6 open issues with a mix of due dates, priorities and comments from a teammate.
+
 ## Run it
 
 **Requirements:** Node 22.23+ / 24.22+ for Forge CLI 16, an Atlassian Cloud developer site with Jira and Confluence, and Rovo turned on for the agent.
