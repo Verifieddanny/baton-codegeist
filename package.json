@@ -1,0 +1,18 @@
+{
+  "name": "baton",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Baton: handovers that don't drop context. A Forge app for Jira + Confluence with a Rovo agent and an MCP server.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build:ui": "npm --prefix static/desk run build",
+    "deploy": "npm run build:ui && forge deploy"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/resolver": "^2.0.2"
+  }
+}

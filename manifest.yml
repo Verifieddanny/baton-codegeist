@@ -1,0 +1,201 @@
+modules:
+  jira:globalPage:
+    - key: baton-desk
+      resource: desk
+      resolver:
+        function: resolver
+      title: Baton
+      icon: resource:desk;baton-icon.svg
+      layout: blank
+
+  jira:issuePanel:
+    - key: baton-trail
+      resource: desk
+      resolver:
+        function: resolver
+      title: Baton trail
+      icon: resource:desk;baton-icon.svg
+
+  rovo:agent:
+    - key: baton-agent
+      name: Baton
+      description: "Prepares handovers before someone goes away, tells you what was
+        left to you, and finds who knows what."
+      icon: resource:desk;baton-icon.svg
+      prompt: resource:agent-resource;prompt.txt
+      conversationStarters:
+        - I'm off from Dec 20 to Jan 5. Prep my handover.
+        - What did people leave me while they were away?
+        - Who knows the most about this issue?
+        - Show me the handover trail for this issue
+      actions:
+        - prepare-handover
+        - pass-baton
+        - what-was-left
+        - who-knows
+        - issue-trail
+
+  rovo:mcp:
+    - key: baton-mcp
+      name: Baton handovers
+      tools:
+        - prepare-handover
+        - pass-baton
+        - what-was-left
+        - who-knows
+        - issue-trail
+
+  action:
+    - key: prepare-handover
+      name: Prepare a handover pack
+      function: prepareHandover
+      actionVerb: GET
+      description: "Builds a handover pack for someone going away: their open Jira
+        issues ranked by risk to leave behind, a suggested successor and a
+        handover note for each. Returns a pack id for pass-baton. Changes
+        nothing in Jira."
+      inputs:
+        person:
+          title: Person going away
+          type: string
+          required: false
+          description: "Name, email or account id of the person going away. Use 'me' or
+            leave empty for the current user."
+        awayFrom:
+          title: Away from
+          type: string
+          required: false
+          description: "First day away, as YYYY-MM-DD. Defaults to today."
+        awayUntil:
+          title: Back on
+          type: string
+          required: false
+          description: "Day they are back, as YYYY-MM-DD."
+
+    - key: pass-baton
+      name: Pass the baton
+      function: passBaton
+      actionVerb: UPDATE
+      description: "Runs a pack from prepare-handover: reassigns each issue and posts
+        its handover note mentioning the new owner. Show the user the plan and
+        get an explicit yes first, then call with confirm set to true."
+      inputs:
+        packId:
+          title: Pack id
+          type: string
+          required: true
+          description: "The packId returned by prepare-handover."
+        confirm:
+          title: Confirmed by the user
+          type: boolean
+          required: true
+          description: "True only after the user has explicitly said yes to passing the
+            baton."
+        issueKeys:
+          title: Only these issues
+          type: string
+          required: false
+          description: "Optional comma-separated issue keys to hand over; leave empty for
+            every item that has a successor."
+
+    - key: what-was-left
+      name: What was left to me
+      function: whatWasLeft
+      actionVerb: GET
+      description: "Lists the work handed to the current user through Baton, with each
+        item's handover note and the questions still waiting for an answer. Can
+        filter by who handed it over."
+      inputs:
+        fromPerson:
+          title: Handed over by
+          type: string
+          required: false
+          description: "Optional name or email of the person who handed work over."
+
+    - key: who-knows
+      name: Who knows about this
+      function: whoKnows
+      actionVerb: GET
+      description: "Finds the people who know most about a topic or issue, ranked by
+        who was assigned, reported, commented on and edited the matching Jira
+        issues. Uses the current issue when no topic is given."
+      inputs:
+        topic:
+          title: Topic or issue key
+          type: string
+          required: false
+          description: "Free text such as 'payments webhook' or an issue key like PAY-12."
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: "An issue key, if the user means a specific issue."
+
+    - key: issue-trail
+      name: Handover trail of an issue
+      function: issueTrail
+      actionVerb: GET
+      description: "Shows who has held an issue, every Baton handover with its note,
+        and any questions to the current assignee that are still unanswered."
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: "The issue key, for example PAY-12. Defaults to the issue being
+            viewed."
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: prepareHandover
+      handler: index.prepareHandoverAction
+    - key: passBaton
+      handler: index.passBatonAction
+    - key: whatWasLeft
+      handler: index.whatWasLeftAction
+    - key: whoKnows
+      handler: index.whoKnowsAction
+    - key: issueTrail
+      handler: index.issueTrailAction
+
+resources:
+  - key: desk
+    path: static/desk/dist
+  - key: agent-resource
+    path: resource/agent
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+    - read:space:confluence
+    - read:page:confluence
+    - write:page:confluence
+  content:
+    styles:
+      - unsafe-inline
+  external:
+    images:
+      - address: "*.atlassian.net"
+      - address: secure.gravatar.com
+
+app:
+  runtime:
+    name: nodejs24.x
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  rovo:
+    tag: baton
+    description: "Leave handovers for Jira work: risk, successors, notes, and who
+      knows what"
+    keywords:
+      - handover
+      - leave
+      - successor
+  id: ari:cloud:ecosystem::app/2636bcbd-7248-482f-a888-327b0fa60019
